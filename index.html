@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bom Natal 2025 – Ideias de Decoração</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #8B0000; /* Vermelho Natal clássico */
+            color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ===== Fundo com Luzes Verdes Piscando ===== */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, #00ff00 5px, transparent 6px),
+                radial-gradient(circle at 80% 70%, #00ff00 5px, transparent 6px),
+                radial-gradient(circle at 40% 80%, #00ff00 5px, transparent 6px),
+                radial-gradient(circle at 60% 20%, #00ff00 5px, transparent 6px),
+                radial-gradient(circle at 90% 40%, #00ff00 5px, transparent 6px),
+                radial-gradient(circle at 10% 60%, #00ff00 5px, transparent 6px),
+                radial-gradient(circle at 50% 50%, #00ff00 5px, transparent 6px);
+            background-size: 200px 200px, 250px 250px, 180px 180px, 220px 220px, 300px 300px, 170px 170px, 280px 280px;
+            background-position: 0 0, 50px 100px, 100px 50px, 150px 120px, 200px 80px, 250px 150px, 300px 100px;
+            animation: blinkLights 1.5s infinite alternate;
+            opacity: 0.8;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes blinkLights {
+            0% { opacity: 0.6; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* ===== Neve Realista (por cima das luzes) ===== */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            font-size: 1.2em;
+            pointer-events: none;
+            animation: fall linear infinite;
+            opacity: 0.9;
+            z-index: 3;
+            text-shadow: 0 0 8px rgba(255,255,255,0.8);
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* ===== Container com Borda de Pisca-Pisca Colorido ===== */
+        .container {
+            text-align: center;
+            padding: 3rem 2.5rem;
+            max-width: 900px;
+            z-index: 2;
+            position: relative;
+            background: rgba(139, 0, 0, 0.85); /* Fundo vermelho escuro com transparência */
+            border-radius: 20px;
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.4), 0 0 60px rgba(255, 215, 0, 0.3);
+            border: 8px solid transparent;
+            background-clip: padding-box;
+            animation: borderGlow 2.5s infinite;
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { 
+                box-shadow: 0 0 25px #ff4d4d, 0 0 35px #ffd700, 0 0 45px #4dff4d;
+            }
+            33% { 
+                box-shadow: 0 0 30px #ffd700, 0 0 40px #4dff4d, 0 0 50px #ff4d4d;
+            }
+            66% { 
+                box-shadow: 0 0 35px #4dff4d, 0 0 45px #ff4d4d, 0 0 55px #ffd700;
+            }
+        }
+
+        /* ===== Título com Fonte Natalina e Brilho ===== */
+        h1 {
+            font-size: 5.5rem;
+            font-weight: 700;
+            font-family: 'Mountains of Christmas', cursive;
+            background: linear-gradient(45deg, #ffd700, #ffffff, #4dff4d, #ff4d4d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.7), 0 0 60px rgba(0, 255, 0, 0.5);
+            margin-bottom: .5rem;
+            animation: sparkle 1.8s ease-in-out infinite;
+        }
+        @keyframes sparkle {
+            0%, 100% { transform: scale(1) rotate(-1deg); }
+            50% { transform: scale(1.06) rotate(1deg); }
+        }
+
+        h3 {
+            font-size: 2.3rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-family: 'Caveat', cursive;
+            letter-spacing: 2px;
+            text-shadow: 0 3px 8px rgba(0,0,0,0.5), 0 0 15px #00ff00;
+            animation: glowText 2s infinite alternate;
+        }
+        @keyframes glowText {
+            from { text-shadow: 0 3px 8px rgba(0,0,0,0.5), 0 0 15px #ffd700; }
+            to { text-shadow: 0 3px 8px rgba(0,0,0,0.5), 0 0 25px #00ff00; }
+        }
+
+        p {
+            font-size: 1.35rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #e0f7fa;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        }
+
+        /* ===== Ornamentos Flutuantes com Brilho Verde ===== */
+        .ornaments {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .ornament {
+            position: absolute;
+            font-size: 2.6rem;
+            animation: float 5s ease-in-out infinite;
+            opacity: 0.95;
+            filter: drop-shadow(0 0 12px #00ff00);
+            color: #fff;
+        }
+        .ornament:nth-child(1) { top: 8%; left: 8%; animation-delay: 0s; }
+        .ornament:nth-child(2) { top: 12%; right: 10%; animation-delay: 1.2s; }
+        .ornament:nth-child(3) { bottom: 18%; left: 6%; animation-delay: 2.5s; }
+        .ornament:nth-child(4) { bottom: 12%; right: 12%; animation-delay: 3.8s; }
+        .ornament:nth-child(5) { top: 50%; left: 15%; animation-delay: 0.8s; font-size: 2rem; }
+        .ornament:nth-child(6) { top: 45%; right: 18%; animation-delay: 2.1s; font-size: 1.8rem; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            50%      { transform: translateY(-30px) rotate(15deg) scale(1.15); }
+        }
+
+        /* ===== Responsivo ===== */
+        @media (max-width: 640px) {
+            h1 { font-size: 3.5rem; }
+            h3 { font-size: 1.8rem; }
+            p  { font-size: 1.15rem; }
+            .container { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Neve caindo -->
+    <div id="snow"></div>
+
+    <!-- Conteúdo principal -->
+    <div class="container">
+        <h1>Bom Natal</h1>
+        <h3>Ideias de Decoração 2025</h3>
+        <p>Transforme sua casa em um verdadeiro conto de Natal com luzes, enfeites e magia! 🎅✨</p>
+    </div>
+
+    <!-- Ornamentos flutuantes -->
+    <div class="ornaments">
+        <div class="ornament">🎄</div>
+        <div class="ornament">🔔</div>
+        <div class="ornament">⭐</div>
+        <div class="ornament">🎁</div>
+        <div class="ornament">❄️</div>
+        <div class="ornament">🎀</div>
+    </div>
+
+    <script>
+        // Neve caindo com flocos variados
+        const snowContainer = document.getElementById('snow');
+        const snowflakes = '❄✺*❅❆❅✺';
+        const count = 100;
+
+        for (let i = 0; i < count; i++) {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.textContent = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = (Math.random() * 10 + 7) + 's';
+            snowflake.style.fontSize = (Math.random() * 1.8 + 0.9) + 'em';
+            snowflake.style.animationDelay = Math.random() * 6 + 's';
+            snowContainer.appendChild(snowflake);
+        }
+    </script>
+</body>
+</html>
